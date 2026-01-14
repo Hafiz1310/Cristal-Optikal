@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit - profile</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { background-color: #f8f9fa; font-family: 'Segoe UI', sans-serif; }
+        .profile-header { background: #212529; color: white; padding: 60px 0; margin-bottom: -50px; }
+        .card { border: none; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .avatar-circle { width: 120px; height: 120px; background: #0d6efd; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 5px solid white; margin: 0 auto 15px; color: white; font-size: 3rem; overflow: hidden; }
+    </style>
+</head>
+<body>
+
+    <div class="profile-header text-center">
+        <div class="container">
+            <h1 class="fw-bold">Edit Profil</h1>
+            <p class="opacity-75">Perbarui informasi pribadi Anda</p>
+        </div>
+    </div>
+
+    <div class="container pb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card p-4 mt-4">
+                    <div class="text-center mb-4">
+                        <div class="avatar-circle mb-3" id="avatar-preview">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <input type="file" class="form-control" id="profile-photo" accept="image/*">
+                        <small class="text-muted">Pilih foto profil (maksimal 2MB)</small>
+                    </div>
+                    <form id="edit-profile-form">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label small text-muted">Nama Lengkap</label>
+                                <input type="text" class="form-control" id="edit-nama" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small text-muted">Nomor WhatsApp</label>
+                                <input type="tel" class="form-control" id="edit-wa" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small text-muted">Alamat Rumah</label>
+                                <textarea class="form-control" id="edit-alamat" rows="2" required></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small text-muted">Email</label>
+                                <input type="email" class="form-control" id="edit-email" disabled title="Email tidak dapat diubah">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small text-muted">Tanggal Lahir</label>
+                                <input type="date" class="form-control" id="edit-tgl" required>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2 mt-4">
+                            <button type="submit" class="btn btn-success">
+                                <i class="fa-solid fa-save me-1"></i> Simpan Perubahan
+                            </button>
+                            <a href="profile.html" class="btn btn-secondary">
+                                <i class="fa-solid fa-times me-1"></i> Batal
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+document.addEventListener("DOMContentLoaded", function() {
+    // 1. CEK LOGIN
+    const isLoggedIn = localStorage.getItem('isLoggedIn');
+    if (isLoggedIn !== 'true') {
+        window.location.href = 'login.html';
+        return;
+    }
+
+    // 2. AMBIL DATA DARI SESI AKTIF
+    const sessionData = JSON.parse(localStorage.getItem('userData') || '{}');
+    let currentFotoBase64 = sessionData.foto || null;
+
+    // Isi field input
+    if (sessionData.email) {
+        document.getElementById('edit-nama').value = sessionData.nama || '';
+        document.getElementById('edit-wa').value = sessionData.whatsapp || '';
+        document.getElementById('edit-alamat').value = sessionData.alamat || '';
+        document.getElementById('edit-email').value = sessionData.email || '';
+        document.getElementById('edit-tgl').value = sessionData.tgl_lahir || '';
+
+        if (currentFotoBase64) {
+            document.getElementById('avatar-preview').innerHTML = 
+                `<img src="${currentFotoBase64}" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">`;
+        }
+    }
+
+    // 3. LOGIKA UPLOAD DENGAN KOMPRESI (WAJIB AGAR BERHASIL SIMPAN)
+    document.getElementById('profile-photo').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const img = new Image();
+                img.src = event.target.result;
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX_WIDTH = 300; // Perkecil ukuran foto
+                    const scaleSize = MAX_WIDTH / img.width;
+                    canvas.width = MAX_WIDTH;
+                    canvas.height = img.height * scaleSize;
+
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                    // Kunci Keberhasilan: Kompresi ke JPEG kualitas 0.7
+                    const compressedBase64 = canvas.toDataURL('image/jpeg', 0.7);
+                    currentFotoBase64 = compressedBase64;
+
+                    document.getElementById('avatar-preview').innerHTML = 
+                        `<img src="${compressedBase64}" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">`;
+                };
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    // 4. LOGIKA SIMPAN PERMANEN
+    document.getElementById('edit-profile-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const emailKey = document.getElementById('edit-email').value;
+
+        const updatedUser = {
+            nama: document.getElementById('edit-nama').value,
+            whatsapp: document.getElementById('edit-wa').value,
+            alamat: document.getElementById('edit-alamat').value,
+            email: emailKey,
+            tgl_lahir: document.getElementById('edit-tgl').value,
+            foto: currentFotoBase64, // Pastikan foto terbaru masuk sini
+            pasien_sejak: sessionData.pasien_sejak || "Baru Bergabung"
+        };
+
+        // A. Update Sesi Aktif
+        localStorage.setItem('userData', JSON.stringify(updatedUser));
+
+        // B. Update Database Utama (cristalUsers) - INI YANG MEMBUAT LOGIN ULANG BERHASIL
+        let cristalUsers = JSON.parse(localStorage.getItem('cristalUsers') || '[]');
+        const userIndex = cristalUsers.findIndex(u => u.email === emailKey);
+
+        if (userIndex !== -1) {
+            // Gabungkan data lama (termasuk password) dengan data baru
+            cristalUsers[userIndex] = { ...cristalUsers[userIndex], ...updatedUser };
+            localStorage.setItem('cristalUsers', JSON.stringify(cristalUsers));
+            
+            alert('Profil Berhasil Diperbarui Secara Permanen!');
+            window.location.href = 'profile.html';
+        } else {
+            alert('Kesalahan: Akun tidak ditemukan di database utama.');
+        }
+    });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Pasien - Cristal Optikal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { background-color: #f8f9fa; font-family: 'Segoe UI', sans-serif; }
+        .profile-header { background: #212529; color: white; padding: 60px 0; margin-bottom: -50px; }
+        .card { border: none; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .avatar-circle { width: 120px; height: 120px; background: #0d6efd; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 5px solid white; margin: 0 auto 15px; color: white; font-size: 3rem; overflow: hidden; }
+        .nav-pills .nav-link { color: #495057; font-weight: 500; border-radius: 8px; padding: 12px 20px; text-align: left; width: 100%; border: none; }
+        .nav-pills .nav-link.active { background-color: #212529; color: white; }
+        .custom-input-read { background-color: #fdfdfd; border: 1px solid #eee; padding: 10px 15px; border-radius: 8px; min-height: 45px; display: flex; align-items: center; }
+        .status-badge { padding: 5px 12px; border-radius: 50px; font-size: 0.8rem; font-weight: 600; }
+        .status-confirmed { background: #d1e7dd; color: #0f5132; }
+        .status-pending { background: #fff3cd; color: #856404; }
+    </style>
+</head>
+<body>
+
+    <div class="profile-header text-center">
+        <div class="container">
+            <h1 class="fw-bold">Akun Saya</h1>
+            <p class="opacity-75">Kelola informasi pribadi dan cek riwayat pemeriksaan Anda</p>
+        </div>
+    </div>
+
+    <div class="container pb-5">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <div class="card p-4 text-center">
+                    <div class="avatar-circle" id="avatar-display">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <h4 class="fw-bold mb-1" id="display-nama">Memuat...</h4>
+                    <p class="text-muted small mb-4">Pasien Sejak: <span id="p-sejak">--</span></p>
+                    
+                    <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist">
+                        <button class="nav-link active mb-2" data-bs-toggle="pill" data-bs-target="#info-umum" type="button">
+                            <i class="fa-solid fa-id-card me-2"></i> Data Pribadi
+                        </button>
+                        <button class="nav-link mb-2" data-bs-toggle="pill" data-bs-target="#riwayat" type="button">
+                            <i class="fa-solid fa-clock-rotate-left me-2"></i> Riwayat Booking
+                        </button>
+                        <hr>
+                        <a href="halaman_utama.html" class="nav-link mb-2 text-dark text-decoration-none">
+                            <i class="fa-solid fa-arrow-left me-2"></i> Kembali
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="tab-content">
+                    
+                    <div class="tab-pane fade show active" id="info-umum">
+                        <div class="card p-4 mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <h5 class="fw-bold text-uppercase small text-muted mb-0">Informasi Detail</h5>
+                                <a href="edit_profile.html" class="btn btn-outline-primary btn-sm">
+                                    <i class="fa-solid fa-edit me-1"></i> Edit
+                                </a>
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label small text-muted">Nama Lengkap</label>
+                                    <div class="custom-input-read fw-semibold text-dark" id="p-nama">--</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small text-muted">Nomor WhatsApp</label>
+                                    <div class="custom-input-read fw-semibold text-dark" id="p-wa">--</div>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small text-muted">Alamat Rumah</label>
+                                    <div class="custom-input-read fw-semibold text-dark" id="p-alamat">--</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small text-muted">Email</label>
+                                    <div class="custom-input-read fw-semibold text-dark" id="p-email">--</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small text-muted">Tanggal Lahir</label>
+                                    <div class="custom-input-read fw-semibold text-dark" id="p-tgl">--</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="riwayat">
+                        <div class="card p-4">
+                            <h5 class="fw-bold mb-4 text-uppercase small text-muted">Riwayat Janji Temu</h5>
+                            <div class="table-responsive">
+                                <table class="table align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Tanggal</th>
+                                            <th>Layanan</th>
+                                            <th>Waktu</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="booking-list">
+                                        </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Cek apakah user sudah login
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            if (isLoggedIn !== 'true') {
+                alert('Silakan login terlebih dahulu.');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // 1. Ambil Data Profil
+            const dataStored = localStorage.getItem('userData');
+            let user = {};
+            if (dataStored) {
+                user = JSON.parse(dataStored);
+                document.getElementById('display-nama').innerText = user.nama || 'User';
+                document.getElementById('p-sejak').innerText = user.pasien_sejak || 'Baru Saja';
+                document.getElementById('p-nama').innerText = user.nama || '-';
+                document.getElementById('p-wa').innerText = user.whatsapp || '-';
+                document.getElementById('p-alamat').innerText = user.alamat || '-';
+                document.getElementById('p-email').innerText = user.email || '-';
+                document.getElementById('p-tgl').innerText = user.tgl_lahir || '-';
+
+                // Load foto profil
+                if (user.foto) {
+                    document.getElementById('avatar-display').innerHTML = `<img src="${user.foto}" alt="Foto Profil" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">`;
+                }
+            }
+
+            // 2. Ambil Data Riwayat Booking
+            const tabelBody = document.getElementById("booking-list");
+            const userEmail = user.email;
+            const storageKey = 'riwayatBooking_' + userEmail;
+            const dataBooking = JSON.parse(localStorage.getItem(storageKey) || '[]');
+
+            if (dataBooking.length > 0) {
+                tabelBody.innerHTML = ""; // Bersihkan loading/dummy
+                dataBooking.forEach(item => {
+                    const row = `
+                        <tr>
+                            <td class="fw-semibold">${item.tanggal}</td>
+                            <td>${item.layanan}</td>
+                            <td>${item.waktu}</td>
+                            <td>
+                                <span class="status-badge ${item.status === 'Selesai' ? 'status-confirmed' : 'status-pending'} text-dark">
+                                    ${item.status}
+                                </span>
+                            </td>
+                        </tr>
+                    `;
+                    tabelBody.innerHTML += row;
+                });
+            } else {
+                tabelBody.innerHTML = `<tr><td colspan="4" class="text-center text-muted py-4">Belum ada riwayat booking.</td></tr>`;
+            }
+        });
+        const user = JSON.parse(localStorage.getItem('userData'));
+if (user && user.foto) {
+    document.getElementById('id-foto-anda').src = user.foto;
+}
+    </script>
+</body>
+</html>
