@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cristal Optikal | Visionary Elegance</title>
+
+    <!-- Framework & Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark: #0f0f0f;
+            --soft-white: #fcfcfc;
+            --gray-light: #ececec;
+            --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--soft-white);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .luxury-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--dark); }
+
+        /* --- Preloader --- */
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: white; display: flex; justify-content: center; align-items: center;
+            z-index: 9999; transition: opacity 1s ease;
+        }
+
+        /* --- Navigation Premium --- */
+        .top-bar {
+            background: var(--dark);
+            color: white;
+            font-size: 12px;
+            letter-spacing: 5px;
+            padding: 9px 0;
+        }
+
+        .navbar {
+            padding: 25px 0;
+            transition: var(--transition);
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            padding: 15px 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .nav-link {
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--dark) !important;
+            margin: 0 15px;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px; left: 0; width: 0; height: 2px;
+            background: var(--gold);
+            transition: var(--transition);
+        }
+
+        .nav-icons a {
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-icons a:hover {
+            color: var(--gold) !important;
+            transform: scale(1.1);
+        }
+
+        .nav-icons a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: var(--transition);
+            transform: translateX(-50%);
+        }
+
+        .nav-icons a:hover::after {
+            width: 20px;
+        }
+
+        /* --- Hero Slider --- */
+        .hero-swiper { width: 100%; height: 100vh; }
+        .hero-slide {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+        .hero-content {
+            z-index: 10;
+            color: white;
+        }
+        .hero-img-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to right, rgba(0,0,0,0.7), transparent);
+        }
+
+        /* --- Bento Grid Kategori --- */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 300px);
+            gap: 20px;
+        }
+        .bento-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0;
+            cursor: pointer;
+        }
+        .bento-item img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 1.5s ease;
+        }
+        .bento-item:hover img { transform: scale(1.1); }
+        .bento-overlay {
+            position: absolute; bottom: 0; left: 0; width: 100%; padding: 30px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+        }
+
+        /* --- Product Cards --- */
+        .product-card {
+            border: 1px solid rgba(0,0,0,0.08);
+            background: white;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-bottom: 30px;
+            padding: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: relative;
+        }
+        .product-card:hover {
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            transform: translateY(-8px);
+        }
+        .product-card .position-relative {
+            overflow: hidden;
+            border-radius: 12px 12px 0 0;
+        }
+        .product-card img {
+            transition: transform 0.6s ease;
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+        .product-card:hover img {
+            transform: scale(1.08);
+        }
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+        .product-actions {
+            transition: transform 0.3s ease;
+        }
+        .product-card:hover .product-actions {
+            transform: translateY(0);
+        }
+        .badge-luxury {
+            background: linear-gradient(135deg, var(--gold), #b8860b);
+            color: white;
+            padding: 8px 16px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            border-radius: 20px;
+            box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
+            z-index: 2;
+        }
+
+        .dropdown-item {
+            padding: 12px 20px;
+            transition: var(--transition);
+        }
+        
+        .filter-btns .btn {
+            transition: all 0.3s ease;
+            border-width: 2px;
+            font-weight: 500;
+        }
+        .filter-btns .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .filter-btns .btn.active {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: white;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+        
+        .btn-gold {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: white;
+        }
+        .btn-gold:hover {
+            background: #b8860b;
+            border-color: #b8860b;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* About Section */
+        .about-content h2 {
+            background: linear-gradient(135deg, var(--gold), #b8860b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .about-image {
+            overflow: hidden;
+        }
+        
+        .about-overlay {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.8), rgba(0,0,0,0.6));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .about-image:hover .about-overlay {
+            opacity: 1;
+        }
+        
+        .stats-row div {
+            flex: 1;
+        }
+        
+        .icon-wrapper {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.05));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+        
+        .text-gold { color: var(--gold) !important; }
+        .btn-outline-gold {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+        .btn-outline-gold:hover {
+            background-color: var(--gold);
+            border-color: var(--gold);
+            color: white;
+        }
+
+        /* --- Parallax Section --- */
+        .parallax-section {
+            height: 60vh;
+            background: fixed center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--dark);
+            color: #888;
+            padding: 100px 0 50px;
+            font-size: 14px;
+        }
+        footer h5 { color: white; margin-bottom: 30px; }
+        footer a { color: #888; text-decoration: none; transition: 0.3s; }
+        footer a:hover { color: var(--gold); padding-left: 5px; }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .bento-grid { grid-template-columns: repeat(1, 1fr); grid-template-rows: auto; }
+            .hero-slide { height: 70vh; }
+            
+            /* Navbar Mobile */
+            .navbar-nav .dropdown-menu {
+                position: static;
+                float: none;
+                width: 100%;
+                margin-top: 0;
+                background-color: transparent;
+                border: none;
+                box-shadow: none;
+            }
+            
+            .navbar-nav .dropdown-item {
+                padding: 15px 30px;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+            
+            .navbar-nav .dropdown-item:last-child {
+                border-bottom: none;
+            }
+            
+            .navbar-nav .dropdown-item:hover {
+                background: rgba(212, 175, 55, 0.1);
+                transform: none;
+            }
+            
+            /* Filter buttons mobile */
+            .filter-btns {
+                flex-wrap: wrap;
+                gap: 10px !important;
+            }
+            
+            .filter-btns button {
+                flex: 1 1 auto;
+                min-width: 120px;
+                font-size: 12px;
+            }
+            
+            /* Product cards mobile */
+            .product-card {
+                margin-bottom: 20px;
+            }
+            .product-card img {
+                height: 220px;
+            }
+            .card-body {
+                padding: 20px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div id="preloader" style="display: none;">
+        <div class="text-center">
+            <h1 class="luxury-font display-3">Cristal Optikal</h1>
+            <div class="spinner-border spinner-border-sm" role="status"></div>
+        </div>
+    </div>
+
+    <!-- Top Bar -->
+    <div class="top-bar d-none d-md-block">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div>
+                <i class="fa-solid fa-location-dot me-2"></i>Cilegon - Banten
+                <a href="https://www.instagram.com/cristal.optik/" class="text-white ms-3" title="Instagram Cristal Optikal">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <!-- Logo -->
+            <img src="img/logo.jpeg" alt="Cristal Optikal" style="height: 50px; width: auto; object-fit: cover; border-radius: 10px; margin-right: 15px;">
+
+            <!-- Navbar Toggler for Mobile -->
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navbar Menu -->
+            <div class="collapse navbar-collapse" id="mainNav">
+                <!-- Navigation Links -->
+                <ul class="navbar-nav mx-auto">
+                    <!-- Koleksi Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Koleksi
+                        </a>
+                        <ul class="dropdown-menu border-0 shadow">
+                            <li>
+                                <a class="dropdown-item" href="#" onclick="event.preventDefault(); filterProduct('pria'); closeDropdown();">
+                                    Pria
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#" onclick="event.preventDefault(); filterProduct('wanita'); closeDropdown();">
+                                    Wanita
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#" onclick="event.preventDefault(); filterProduct('unisex'); closeDropdown();">
+                                    Unisex
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- Lensa Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Lensa
+                        </a>
+                        <ul class="dropdown-menu border-0 shadow-lg">
+                            <!-- Anti-Radiasi -->
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center" href="#" onclick="event.preventDefault(); filterLens('anti-radiasi'); closeDropdown();">
+                                    <i class="fas fa-shield-alt text-gold me-3 fa-lg"></i>
+                                    <div>
+                                        <strong>Anti-Radiasi</strong>
+                                        <br>
+                                        <small class="text-muted">Perlindungan dari radiasi berbahaya</small>
+                                    </div>
+                                </a>
+                            </li>
+                            <!-- Photochromic -->
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center" href="#" onclick="event.preventDefault(); filterLens('photochromic'); closeDropdown();">
+                                    <i class="fas fa-adjust text-primary me-3 fa-lg"></i>
+                                    <div>
+                                        <strong>Photochromic</strong>
+                                        <br>
+                                        <small class="text-muted">Lensa otomatis menggelap</small>
+                                    </div>
+                                </a>
+                            </li>
+                            <!-- Blue Light Shield -->
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center" href="#" onclick="event.preventDefault(); filterLens('blue-light-shield'); closeDropdown();">
+                                    <i class="fas fa-mobile-alt text-info me-3 fa-lg"></i>
+                                    <div>
+                                        <strong>Blue Light Shield</strong>
+                                        <br>
+                                        <small class="text-muted">Lindungi dari cahaya biru layar</small>
+                                    </div>
+                                </a>
+                            </li>
+                            <!-- Progressive -->
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center" href="#" onclick="event.preventDefault(); filterLens('progressive'); closeDropdown();">
+                                    <i class="fas fa-eye text-success me-3 fa-lg"></i>
+                                    <div>
+                                        <strong>Progressive</strong>
+                                        <br>
+                                        <small class="text-muted">Transisi mulus untuk semua jarak</small>
+                                    </div>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- Regular Navigation Items -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="wishlist.html">Barang yang Disukai</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#aboutUs" onclick="scrollToSection('aboutUs')">Tentang Kami</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#storeLocation" onclick="scrollToSection('storeLocation')">Lokasi Toko</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contactInfo" onclick="scrollToSection('contactInfo')">Kontak</a>
+                    </li>
+                </ul>
+
+                <!-- Navigation Icons & Auth -->
+                <div class="nav-icons d-flex gap-4 align-items-center">
+
+                    <!-- Auth Container -->
+                    <div id="nav-auth-container" class="d-inline-block">
+                        <!-- Login Link (shown when not logged in) -->
+                        <a href="index.html" id="login-link" class="text-dark text-decoration-none fw-bold">
+                            <i class="fa-solid fa-user me-1"></i>Login
+                        </a>
+
+                        <!-- Profile Dropdown (shown when logged in) -->
+                        <div id="profile-dropdown" class="dropdown d-none">
+                            <a href="#" class="text-dark text-decoration-none dropdown-toggle fw-bold" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fa-solid fa-circle-user fs-5 me-1 text-primary"></i>Profil
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg">
+                                <li class="px-3 py-2 small text-muted border-bottom mb-2">Halo, Pasien</li>
+                                <li>
+                                    <a class="dropdown-item py-2" href="profile.html">
+                                        <i class="fa-solid fa-id-card me-2"></i>Data Diri
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <button onclick="prosesLogout()" class="dropdown-item py-2 text-danger fw-bold w-100 text-start border-0 bg-transparent">
+                                        <i class="fa-solid fa-right-from-bracket me-2"></i>Logout
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Shopping Cart -->
+                    <a href="keranjang.html" class="text-dark position-relative" title="Keranjang belanja">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-dark" style="font-size: 8px;">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Modal -->
+    <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header border-0 bg-dark text-white">
+                    <h5 class="modal-title luxury-font" id="searchModalLabel">Cari Produk</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-5">
+                    <form id="searchForm">
+                        <div class="input-group input-group-lg">
+                            <input type="text" class="form-control border-0 bg-light rounded-0" placeholder="Ketik nama produk atau kategori..." id="searchInput" style="font-size: 18px;">
+                            <button class="btn btn-dark rounded-0 px-4" type="submit" style="background: var(--gold); border: none;">
+                                <i class="fa-solid fa-search"></i> Cari
+                            </button>
+                        </div>
+                    </form>
+                    <div class="mt-4">
+                        <h6 class="text-muted mb-3">Pencarian Populer:</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button class="btn btn-outline-secondary btn-sm rounded-pill" onclick="searchProduct('aviator')">Aviator</button>
+                            <button class="btn btn-outline-secondary btn-sm rounded-pill" onclick="searchProduct('wayfarer')">Wayfarer</button>
+                            <button class="btn btn-outline-secondary btn-sm rounded-pill" onclick="searchProduct('cat eye')">Cat Eye</button>
+                            <button class="btn btn-outline-secondary btn-sm rounded-pill" onclick="searchProduct('sunglasses')">Sunglasses</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Hero Slider -->
+    <div class="swiper hero-swiper">
+        <div class="swiper-wrapper">
+            <!-- Slide 1 -->
+            <div class="swiper-slide hero-slide" style="background: url('https://images.unsplash.com/photo-1572635196237-14b3f281503f?q=80&w=2000&auto=format&fit=crop') center/cover;">
+                <div class="hero-img-overlay"></div>
+                <div class="container hero-content">
+                    <div class="row">
+                        <div class="col-lg-7" data-aos="fade-right">
+                            <h6 class="text-uppercase ls-3 mb-3">Spring / Summer 2024</h6>
+                            <h1 class="display-1 fw-bold mb-4">The Iconic <br> Gold Series</h1>
+                            <p class="lead mb-5">Dibuat dengan titanium Jepang berkualitas tinggi untuk kenyamanan maksimal dan gaya abadi.</p>
+                            <div class="d-flex gap-3">
+                                <button class="btn btn-light px-5 py-3 rounded-0 fw-bold" onclick="openPhone()">BELI SEKARANG</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="swiper-slide hero-slide" style="background: url('https://images.unsplash.com/photo-1511499767150-a48a237f0083?q=80&w=2000&auto=format&fit=crop') center/cover;">
+                <div class="hero-img-overlay"></div>
+                <div class="container hero-content text-center">
+                    <div data-aos="zoom-in">
+                        <h1 class="display-1 fw-bold mb-4">Kejelasan Tanpa Batas</h1>
+                        <p class="lead mb-5">Lensa mutakhir yang disesuaikan dengan gaya hidup digital Anda.</p>
+                        <button class="btn btn-gold px-5 py-3 rounded-0 text-white fw-bold" style="background: var(--gold);" onclick="scrollToLensSection()">LIHAT TEKNOLOGI LENSA</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="swiper-pagination"></div>
+    </div>
+
+    <!-- Bento Grid Categories -->
+    <section class="py-5 mt-5">
+        <div class="container">
+            <div class="row mb-5" data-aos="fade-up">
+                <div class="col-md-12 text-center">
+                    <h2 class="display-4 fw-bold">Riwayat Dokumentasi</h2>
+<p class="text-muted">Akses dan tinjau hasil pemeriksaan menyeluruh untuk pemantauan kesehatan Anda secara akurat.</p>
+                </div>
+            </div>
+            <div class="bento-grid">
+                <div class="bento-item grid-col-2" style="grid-column: span 2;" data-aos="fade-up">
+                    <img src="img/om_rizal.jpeg" alt="">
+                    <div class="bento-overlay">
+                    </div>
+                </div>
+                <div class="bento-item" data-aos="fade-up" data-aos-delay="100">
+                    <img src="img/BNN2.jpeg" alt="">
+                    <div class="bento-overlay">
+                    </div>
+                </div>
+                <div class="bento-item" data-aos="fade-up" data-aos-delay="200">
+                    <img src="img/Polres.jpeg" alt="">
+                    <div class="bento-overlay">
+                    </div>
+                </div>
+                <div class="bento-item" data-aos="fade-up">
+                    <img src="img/WhatsApp Image 2026-01-14 at 10.04.44.jpeg" alt="">
+                    <div class="bento-overlay">
+                    </div>
+                </div>
+                <div class="bento-item" style="grid-column: span 3;" data-aos="fade-up" data-aos-delay="100">
+                    <img src="img/Pemeriksaan_BNN.jpeg" alt="">
+                    <div class="bento-overlay">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filterable Product Section -->
+    <section class="py-5 bg-light">
+        <div class="container py-5">
+            <div class="row mb-5">
+                <div class="col-12 text-center">
+                    <h2 class="luxury-font display-4 fw-bold mb-3 text-dark">Produk Unggulan</h2>
+                    <p class="text-muted fs-5 mb-4">Koleksi kacamata premium dengan teknologi lensa terdepan</p>
+                    
+                    <div class="filter-btns d-flex justify-content-center gap-2 flex-wrap">
+                        <button class="btn btn-outline-dark rounded-pill px-4 py-2 active" onclick="filterProduct('all')">
+                            <i class="fas fa-th me-2"></i>Semua
+                        </button>
+                        <button class="btn btn-outline-dark rounded-pill px-4 py-2" onclick="filterProduct('pria')">
+                            <i class="fas fa-mars me-2"></i>Pria
+                        </button>
+                        <button class="btn btn-outline-dark rounded-pill px-4 py-2" onclick="filterProduct('wanita')">
+                            <i class="fas fa-venus me-2"></i>Wanita
+                        </button>
+                        <button class="btn btn-outline-dark rounded-pill px-4 py-2" onclick="filterProduct('unisex')">
+                            <i class="fas fa-users me-2"></i>Unisex
+                        </button>
+                        <button class="btn btn-outline-dark rounded-pill px-4 py-2" onclick="filterProduct('limited')">
+                            <i class="fas fa-star me-2"></i>Edisi Terbatas
+                        </button>
+                    </div>
+                    
+                    <!-- Lens Type Filter Buttons -->
+                    <div class="lens-filter-btns d-flex justify-content-center gap-2 flex-wrap mt-3">
+                        <button class="btn btn-outline-primary rounded-pill px-4 py-2" onclick="filterLens('anti-radiasi')">
+                            <i class="fas fa-shield-alt me-2"></i>Anti-Radiasi
+                        </button>
+                        <button class="btn btn-outline-primary rounded-pill px-4 py-2" onclick="filterLens('photochromic')">
+                            <i class="fas fa-sun me-2"></i>Photochromic
+                        </button>
+                        <button class="btn btn-outline-primary rounded-pill px-4 py-2" onclick="filterLens('blue-light-shield')">
+                            <i class="fas fa-mobile-alt me-2"></i>Blue Light Shield
+                        </button>
+                        <button class="btn btn-outline-primary rounded-pill px-4 py-2" onclick="filterLens('progressive')">
+                            <i class="fas fa-eye me-2"></i>Progressive
+                        </button>
+                    </div>
+
+            <div class="row g-4" id="productContainer">
+                <!-- Script JS akan mengisi ini -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="aboutUs" class="py-5 bg-white">
+        <div class="container py-5">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="about-content">
+                        <h2 class="luxury-font display-4 fw-bold mb-4 text-dark">Tentang Cristal Optikal</h2>
+                        <p class="lead text-muted mb-4 fs-5">
+                            Cristal Optikal adalah pusat kesehatan mata terdepan yang berkomitmen untuk memberikan pengalaman penglihatan terbaik melalui teknologi lensa terkini dan layanan profesional.
+                        </p>
+                        <p class="text-muted mb-4">
+                            Sejak didirikan, kami telah melayani ribuan pelanggan dengan dedikasi untuk kesehatan mata. Tim ahli optometris kami menggunakan peralatan diagnostik modern untuk memastikan setiap resep kacamata akurat dan sesuai dengan kebutuhan mata Anda.
+                        </p>
+                        
+                        <div class="row g-4 mb-4">
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-award text-gold fa-2x me-3"></i>
+                                    <div>
+                                        <h6 class="fw-bold mb-0">Kualitas Premium</h6>
+                                        <small class="text-muted">Bahan terbaik dari brand terkemuka</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-user-md text-gold fa-2x me-3"></i>
+                                    <div>
+                                        <h6 class="fw-bold mb-0">Ahli Optometris</h6>
+                                        <small class="text-muted">Tim profesional bersertifikat</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-microscope text-gold fa-2x me-3"></i>
+                                    <div>
+                                        <h6 class="fw-bold mb-0">Teknologi Modern</h6>
+                                        <small class="text-muted">Peralatan diagnostik terkini</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-shield-alt text-gold fa-2x me-3"></i>
+                                    <div>
+                                        <h6 class="fw-bold mb-0">Garansi Produk</h6>
+                                        <small class="text-muted">Jaminan kepuasan pelanggan</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="stats-row d-flex justify-content-between py-4 border-top border-bottom">
+                            <div class="text-center">
+                                <h3 class="luxury-font text-gold fw-bold mb-1">5000+</h3>
+                                <small class="text-muted">Pelanggan Puas</small>
+                            </div>
+                            <div class="text-center">
+                                <h3 class="luxury-font text-gold fw-bold mb-1">15+</h3>
+                                <small class="text-muted">Tahun Pengalaman</small>
+                            </div>
+                            <div class="text-center">
+                                <h3 class="luxury-font text-gold fw-bold mb-1">50+</h3>
+                                <small class="text-muted">Frame Brand</small>
+                            </div>
+                            <div class="text-center">
+                                <h3 class="luxury-font text-gold fw-bold mb-1">24/7</h3>
+                                <small class="text-muted">Layanan Support</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="about-image position-relative">
+                        <img src="img/Pemeriksaan_BNN.jpeg" 
+                             class="img-fluid rounded-3 shadow-lg" alt="Cistal Optikal Store">
+                        <div class="about-overlay position-absolute top-0 start-0 w-100 h-100 bg-gradient d-flex align-items-center justify-content-center rounded-3">
+                            <div class="text-center text-white">
+                                <i class="fas fa-eye fa-3x mb-3"></i>
+                                <h4 class="fw-bold">Visi Kami</h4>
+                                <p class="mb-0">Menjadi pusat kesehatan mata terpercaya di Indonesia</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mission & Vision Cards -->
+            <div class="row mt-5 g-4">
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body p-4 text-center">
+                            <div class="icon-wrapper mb-3">
+                                <i class="fas fa-bullseye text-gold fa-3x"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">Misi Kami</h5>
+                            <p class="card-text text-muted">
+                                Memberikan layanan kesehatan mata berkualitas tinggi dengan harga terjangkau, 
+                                menggunakan teknologi terkini untuk memastikan kesehatan dan kenyamanan penglihatan setiap pelanggan.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body p-4 text-center">
+                            <div class="icon-wrapper mb-3">
+                                <i class="fas fa-star text-gold fa-3x"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">Nilai Kami</h5>
+                            <p class="card-text text-muted">
+                                Integritas, profesionalisme, inovasi, dan kepuasan pelanggan adalah nilai-nilai 
+                                yang kami junjung tinggi dalam setiap layanan yang kami berikan.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Parallax Promo -->
+    <section class="parallax-section" style="background-image: url('https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?q=80&w=2000&auto=format&fit=crop');">
+        <div class="container text-center text-white" data-aos="zoom-in">
+            <h2 class="display-3 fw-bold mb-4">Layanan Pemeriksaan <br> Mata Professional</h2>
+            <p class="fs-4 mb-5">Gunakan teknologi terkini untuk kesehatan mata Anda.</p>
+            <button class="btn btn-light px-5 py-3 rounded-0 fw-bold" data-bs-toggle="modal" data-bs-target="#bookingModal">BOOKING JANJI TEMU</button>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header border-0 bg-dark text-white">
+                    <h5 class="modal-title luxury-font" id="bookingModalLabel">Booking Janji Temu</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-5">
+                    <form id="bookingForm">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="bookingName" class="form-label fw-bold">Nama Lengkap</label>
+                                <input type="text" class="form-control rounded-0" id="bookingName" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="bookingPhone" class="form-label fw-bold">Nomor Telepon</label>
+                                <input type="tel" class="form-control rounded-0" id="bookingPhone" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="bookingDate" class="form-label fw-bold">Tanggal</label>
+                                <input type="date" class="form-control rounded-0" id="bookingDate" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="bookingTime" class="form-label fw-bold">Waktu</label>
+                                <select class="form-select rounded-0" id="bookingTime" required>
+                                    <option value="">Pilih Waktu</option>
+                                    <option value="09:00">09:00 - 10:00</option>
+                                    <option value="10:00">10:00 - 11:00</option>
+                                    <option value="11:00">11:00 - 12:00</option>
+                                    <option value="13:00">13:00 - 14:00</option>
+                                    <option value="14:00">14:00 - 15:00</option>
+                                    <option value="15:00">15:00 - 16:00</option>
+                                    <option value="16:00">16:00 - 17:00</option>
+                                    <option value="17:00">17:00 - 18:00</option>
+                                    <option value="18:00">18:00 - 19:00</option>
+                                    <option value="19:00">19:00 - 20:00</option>
+                                    <option value="20:00">20:00 - 21:00</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label for="bookingAddress" class="form-label fw-bold">Alamat Lengkap</label>
+                                <textarea class="form-control rounded-0" id="bookingAddress" rows="2" placeholder="Masukkan alamat lengkap Anda..." required></textarea>
+                            </div>
+                            <div class="col-12">
+                                <label for="bookingService" class="form-label fw-bold">Jenis Layanan</label>
+                                <select class="form-select rounded-0" id="bookingService" required>
+                                    <option value="">Pilih Layanan</option>
+                                    <option value="Pemeriksaan Mata">Pemeriksaan Mata</option>
+                                    <option value="Pembuatan Kacamata">Pembuatan Kacamata</option>
+                                    <option value="Perawatan Lensa">Perawatan Lensa</option>
+                                    <option value="Konsultasi">Konsultasi</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label for="bookingMessage" class="form-label fw-bold">Pesan Tambahan (Opsional)</label>
+                                <textarea class="form-control rounded-0" id="bookingMessage" rows="3" placeholder="Jelaskan keluhan atau kebutuhan spesifik Anda..."></textarea>
+                            </div>
+                        </div>
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-gold px-5 py-3 text-white fw-bold rounded-0">
+                                <i class="fab fa-whatsapp me-2"></i>Kirim via WhatsApp
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Store Location Section -->
+    <section id="storeLocation" class="py-5 bg-light">
+        <div class="container py-5">
+            <div class="row mb-5" data-aos="fade-up">
+                <div class="col-md-12 text-center">
+                    <h2 class="luxury-font display-4 fw-bold mb-4">Lokasi Toko</h2>
+                    <p class="text-muted fs-5">Kunjungi toko utama kami di lokasi strategis Cilegon</p>
+                </div>
+            </div>
+            
+            <div class="row g-4 justify-content-center">
+                <!-- Main Store -->
+                <div class="col-lg-8" data-aos="fade-up">
+                    <div class="card border-0 shadow-lg h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-map-marker-alt text-gold fa-2x me-3"></i>
+                                <div>
+                                    <h4 class="luxury-font fw-bold mb-1">Toko Utama Cilegon</h4>
+                                    <span class="badge bg-gold text-dark">Cabang Utama</span>
+                                </div>
+                            </div>
+                            <p class="text-muted mb-3">
+                                <i class="fas fa-location-dot me-2"></i>
+                                Ruko Acing, Jalan Kapten Piere Tandean Blok B8 No. 16<br>
+                                Cilegon, KOTA CILEGON, JOMBANG, BANTEN, ID, 42412<br>
+                                <i class="fas fa-clock me-2"></i>
+                                Senin - Minggu: 09.00 - 21.00 WIB<br>
+                                <i class="fas fa-phone me-2"></i>
+                                +62 878 7599 8033
+                            </p>
+                            <div class="ratio ratio-16x9 mb-3">
+                                <iframe 
+                                    src="https://maps.google.com/maps?q=Ruko%20Ac%20Jl.%20Kapten%20Piere%20Tandean%20Blok%20B8%20No.%2016%20Cilegon%20Banten%2042412&t=&z=17&ie=UTF8&iwloc=&output=embed"
+                                    width="600" 
+                                    height="450" 
+                                    style="border:0;" 
+                                    allowfullscreen="" 
+                                    loading="lazy" 
+                                    referrerpolicy="no-referrer-when-downgrade">
+                                </iframe>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-gold text-white rounded-0" onclick="openDirections()">
+                                    <i class="fas fa-directions me-2"></i>Petunjuk Arah
+                                </button>
+                                <button class="btn btn-outline-dark rounded-0" onclick="openPhone()">
+                                    <i class="fab fa-whatsapp me-2"></i>Hubungi via WhatsApp
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Info -->
+            <div id="contactInfo" class="row mt-5" data-aos="fade-up">
+                <div class="col-12 text-center">
+                    <div class="bg-white p-4 rounded-3 shadow-sm">
+                        <h4 class="luxury-font fw-bold mb-4">Informasi Kontak</h4>
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <i class="fab fa-whatsapp text-gold fa-2x mb-2"></i>
+                                <h6>WhatsApp</h6>
+                                <p class="text-muted mb-0">+62 878 7599 8033</p>
+                            </div>
+                            <div class="col-md-4">
+                                <i class="fas fa-envelope text-gold fa-2x mb-2"></i>
+                                <h6>Email</h6>
+                                <p class="text-muted mb-0">CristalOptikk@gmail.com</p>
+                            </div>
+                            <div class="col-md-4">
+                                <i class="fas fa-clock text-gold fa-2x mb-2"></i>
+                                <h6>Jam Operasional</h6>
+                                <p class="text-muted mb-0">Senin - Minggu<br>09.00 - 21.00 WIB</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row gy-5">
+                <div class="col-lg-4">
+                    <h2 class="luxury-font text-white mb-4">Cristal Optikal.</h2>
+                    <p>Destinasi utama bagi mereka yang mencari kesempurnaan dalam penglihatan dan gaya. Kami percaya bahwa kacamata adalah ekspresi diri.</p>
+                    <div class="mt-4">
+                        <input type="email" class="form-control bg-transparent border-secondary text-white rounded-0 mb-2" placeholder="Masukkan Email Anda">
+                        <button class="btn btn-gold w-100 rounded-0 text-white" style="background: var(--gold);">BERIKAN PENILAIAN ANDA</button>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <h5>HUBUNGI KAMI</h5>
+                    <p><i class="fa-solid fa-phone me-2"></i> +62 878 7599 8033</p>
+                    <p><i class="fa-solid fa-envelope me-2"></i> CristalOptikk@gmail.com</p>
+                    <p><i class="fa-solid fa-map-marker-alt me-2"></i>Ruko Acing, Jalan Kapten Piere Tandean Blok B8 No. 16, Cilegon, KOTA CILEGON, JOMBANG, BANTEN, ID, 42412</p>
+                </div>
+            </div>
+            <hr class="my-5 border-secondary">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    &copy; 2024 Cristal Optikal. Crafted for Visionaries.
+                </div>
+                <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
+                    <img src="https://help.zazzle.com/hc/article_attachments/360010513393/Logos-01.png" height="30" alt="Payment Methods" style="filter: grayscale(1) invert(1);">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+
+    <script>
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts('all', 'all');
+            updateCartBadge();
+        });
+
+        // 2. Initialize AOS & Swiper
+        AOS.init({ duration: 1000, once: true });
+
+        const heroSwiper = new Swiper('.hero-swiper', {
+            loop: true,
+            speed: 1000,
+            autoplay: { delay: 5000 },
+            pagination: { el: '.swiper-pagination', clickable: true },
+        });
+
+        // 3. Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('.navbar');
+            if (window.scrollY > 100) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+
+        // Scroll to Section Function
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            event.preventDefault();
+        }
+
+        // Close Dropdown Function
+        function closeDropdown() {
+            const dropdowns = document.querySelectorAll('.dropdown-menu.show');
+            dropdowns.forEach(dropdown => {
+                const bsDropdown = bootstrap.Dropdown.getInstance(dropdown.parentElement.querySelector('[data-bs-toggle="dropdown"]'));
+                if (bsDropdown) {
+                    bsDropdown.hide();
+                }
+            });
+        }
+
+        // 4. Data Produk & Filter Logic
+        const products = [
+            { id: 1, name: "NIKE 5002 600 Matte Red Online", price: "1.250.000", tag: "new", category: "pria", img: "https://down-id.img.susercontent.com/file/10e845ddbb04607ead8025910d0b8673" },
+            { id: 2, name: "Matte Black Wayfarer", price: "850.000", tag: "sale", category: "unisex", img: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500" },
+            { id: 3, name: "Cat Eye Rosé", price: "1.500.000", tag: "new", category: "wanita", img: "https://images.unsplash.com/photo-1508296695146-257a814070b4?w=500" },
+            { id: 4, name: "Clear Tech Vision", price: "1.000.000", tag: "new", category: "unisex", img: "https://image.made-in-china.com/202f0j00TyEimcdFARuL/Classic-Round-Metal-Clear-Lens-Glasses-Frame-Unisex-Circle-Eyeglasses-Metal-Optical-Frames-for-Man.jpg" },
+            { id: 5, name: "CAT EYE 608", price: "750.000", tag: "sale", category: "wanita", img: "https://down-id.img.susercontent.com/file/4eb3172a06f3a71a150f5c792646f76a" },
+            { id: 6, name: "Double Bridge Eyewear", price: "1.200.000", tag: "all", category: "pria", img: "https://image.made-in-china.com/202f0j00nNVlGyoPATrv/Double-Bridge-Eyewear-Square-Shape-Eyeglasses-for-Men-Retro-Tr90-Full-Frame-Optical-Frame.webp" },
+            { id: 7, name: "Titanium Rimless", price: "2.500.000", tag: "new", category: "limited", img: "https://images.unsplash.com/photo-1577803645773-f96470509666?w=500" },
+            { id: 8, name: "Retro Tortoise", price: "950.000", tag: "sale", category: "unisex", img: "https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?w=500" },
+            { id: 9, name: "Oakley", price: "750.000", tag: "new", category: "pria",img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-MtxId8JFjcd08NRnqZUQFD9LWAYgP-YqaA&s" },
+            { id: 10, name: "Seima", price: "1.050.000", tag: "sale", category: "wanita", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmeQzPESH1G3EKHEEFvqO1g96zhUsoxGeJqg&s" },
+            { id: 11, name: "Sameir", price: "1.200.000", tag: "all", category: "unisex", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFa7U991ereGAlvh_QYzvCp92CKG0exHGzkg&s" },
+            { id: 12, name: "Luxury Gold Chain", price: "3.000.000", tag: "new", category: "limited", img: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500" },
+            { id: 13, name: "Sporty Aviator", price: "1.950.000", tag: "sale", category: "wanita", img: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500" },
+            { id: 14, name: "TR906", price: "900.000", tag: "new", category: "pria", img: "https://blog.knitto.co.id/wp-content/uploads/2024/09/7-Tips-Memilih-Kacamata-Pria-Yang-Modern-dan-Stylish-150x150.webp" },
+            { id: 15, name: "Classic Black Frame", price: "1.100.000", tag: "all", category: "unisex", img: "https://img.lazcdn.com/g/p/492f604615b9ebe2714cbf8a65574f8d.jpg_720x720q80.jpg" },
+            { id: 16, name: "Ray Ban Fabrica", price: "3.250.000", tag: "new", category: "limited", img: "https://down-id.img.susercontent.com/file/6d1fbb4ad76ed4edd54e651a3d1c1b29" },
+        ];
+
+        function renderProducts(category = 'all', lensType = 'all') {
+            const container = document.getElementById('productContainer');
+            container.innerHTML = '';
+            
+            let filtered = products;
+            
+            // Apply category filter
+            if (category !== 'all') {
+                filtered = filtered.filter(p => p.category === category);
+            }
+            
+            // Apply lens type filter if specified
+            if (lensType !== 'all') {
+                filtered = filtered.filter(p => p.lensType === lensType);
+            }
+            
+            filtered.forEach(p => {
+                let badge = '';
+                
+                container.innerHTML += `
+                    <div class="col-lg-3 col-md-6 col-sm-12 mb-4" data-aos="fade-up" data-aos-delay="${Math.random() * 200}">
+                        <div class="product-card h-100">
+                            <div class="position-relative overflow-hidden">
+                                <img src="${p.img}" class="img-fluid" alt="${p.name}" loading="lazy">
+                                <div class="product-overlay">
+                                    <div class="product-actions d-flex justify-content-center align-items-center h-100">
+                                        <button class="btn btn-light rounded-circle" style="width: 45px; height: 45px;" title="Add to Wishlist" onclick="addToWishlist(${p.id})">
+                                            <i class="fas fa-heart"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body p-4">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h6 class="card-title fw-bold mb-0 text-truncate" title="${p.name}">${p.name}</h6>
+                                    <small class="text-muted fw-semibold">${p.lensType ? p.lensType.replace('-', ' ').toUpperCase() : ''}</small>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="h5 text-gold fw-bold mb-0">IDR ${p.price}</span>
+                                    <button class="btn btn-outline-dark btn-sm rounded-pill px-3" onclick="addToCart(${p.id})">
+                                        <i class="fas fa-plus me-1"></i>Beli
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Lens Icons for each type
+        const lensIcons = {
+            'anti-radiasi': ['fa-radiation', 'fa-sun', 'fa-shield-alt', 'fa-atom'],
+            'photochromic': ['fa-adjust', 'fa-sun', 'fa-cloud-sun', 'fa-palette'],
+            'blue-light-shield': ['fa-mobile-alt', 'fa-laptop', 'fa-desktop', 'fa-tablet-alt'],
+            'progressive': ['fa-eye', 'fa-layer-group', 'fa-binoculars', 'fa-glasses']
+        };
+
+        // Lens Descriptions for each type
+        const lensDescriptions = {
+            'anti-radiasi': 'Lensa Anti-Radiasi dirancang khusus untuk melindungi mata dari berbagai jenis radiasi berbahaya seperti sinar UV, radiasi elektromagnetik, dan radiasi biru yang berasal dari perangkat elektronik. Teknologi canggih ini memblokir hingga 99% radiasi berbahaya sambil tetap mempertahankan ketajaman penglihatan.',
+            'photochromic': 'Lensa Photochromic adalah lensa cerdas yang secara otomatis menggelap saat terkena sinar matahari dan kembali transparan di dalam ruangan. Teknologi ini memberikan kenyamanan maksimal dengan adaptasi otomatis terhadap kondisi pencahayaan, melindungi mata dari sinar UV berbahaya.',
+            'blue-light-shield': 'Lensa Blue Light Shield secara khusus dirancang untuk melindungi mata dari radiasi biru (HEV light) yang berasal dari layar perangkat elektronik seperti komputer, smartphone, dan TV. Teknologi filter canggih ini mengurangi kelelahan mata digital dan membantu menjaga kesehatan mata jangka panjang.',
+            'progressive': 'Lensa Progressive adalah solusi modern untuk koreksi penglihatan dengan transisi mulus antara jarak dekat, intermediate, dan jauh dalam satu lensa. Desain ergonomis ini menghilangkan garis batas yang tidak nyaman pada lensa bifokal tradisional, memberikan penglihatan yang natural dan nyaman sepanjang hari.'
+        };
+
+        // Filter Product by Category
+        function filterProduct(category) {
+            console.log('Filter product called with:', category);
+            
+            // Scroll to product section
+            document.querySelector('.filter-btns').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            
+            // Update active button state
+            document.querySelectorAll('.filter-btns button').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`.filter-btns button[onclick="filterProduct('${category}')"]`).classList.add('active');
+            
+            // Reset lens type filter to all
+            document.querySelectorAll('.lens-filter-btns button').forEach(btn => btn.classList.remove('active'));
+            
+            // Render filtered products
+            renderProducts(category, 'all');
+        }
+
+        // Add to Cart Function
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                // Get existing cart from localStorage
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                
+                // Check if product already in cart
+                const existingItem = cart.find(item => item.id === productId);
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        id: product.id,
+                        name: product.name,
+                        price: product.price,
+                        img: product.img,
+                        lensType: product.lensType,
+                        quantity: 1
+                    });
+                }
+                
+                // Save cart to localStorage
+                localStorage.setItem('cart', JSON.stringify(cart));
+                
+                // Update cart badge
+                updateCartBadge();
+                
+                // Show success message
+                alert(`Produk "${product.name}" telah ditambahkan ke keranjang!\nHarga: IDR ${product.price}`);
+            }
+        }
+
+        // Update Cart Badge
+        function updateCartBadge() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const badge = document.querySelector('.fa-cart-shopping').nextElementSibling;
+            if (badge) {
+                badge.textContent = totalItems;
+                badge.style.display = totalItems > 0 ? 'block' : 'none';
+            }
+        }
+
+        // Add to Wishlist Function (Simplified for main page)
+        function addToWishlist(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                // Get existing wishlist from localStorage
+                let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+
+                // Check if product already in wishlist
+                const existingItem = wishlist.find(item => item.id === productId);
+                if (!existingItem) {
+                    wishlist.push({
+                        id: product.id,
+                        name: product.name,
+                        price: product.price,
+                        img: product.img,
+                        lensType: product.lensType
+                    });
+
+                    // Save wishlist to localStorage
+                    localStorage.setItem('wishlist', JSON.stringify(wishlist));
+
+                    // Show success message with link to wishlist page
+                    alert(`Produk "${product.name}" telah ditambahkan ke barang yang disukai!\n\nLihat di halaman Barang yang Disukai.`);
+                } else {
+                    alert(`Produk "${product.name}" sudah ada di barang yang disukai!\n\nLihat di halaman Barang yang Disukai.`);
+                }
+            }
+        }
+
+        function filterLens(lensType) {
+            console.log('Filter lens called with:', lensType);
+            
+            // Scroll to product section
+            document.querySelector('.lens-filter-btns').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            
+            // Update active button state for lens filters
+            document.querySelectorAll('.lens-filter-btns button').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`.lens-filter-btns button[onclick="filterLens('${lensType}')"]`).classList.add('active');
+            
+            const container = document.getElementById('productContainer');
+            console.log('Container found:', container);
+            
+            const desc = lensDescriptions[lensType];
+            const icons = lensIcons[lensType];
+            console.log('Description:', desc);
+            console.log('Icons:', icons);
+            
+            if (desc && icons) {
+                let html = `
+                    <div class="col-12">
+                        <div class="hero-content text-center py-5">
+                            <h1 class="luxury-font display-4 fw-bold mb-4 text-dark">${lensType.replace('-', ' ').toUpperCase()}</h1>
+                            <p class="lead text-muted mb-5 fs-5">${desc}</p>
+                            
+                            <div class="row justify-content-center mb-5">
+                                <div class="col-lg-10">
+                                    <div class="bg-light p-5 rounded-3 shadow-lg">
+                                        <h3 class="luxury-font fw-bold mb-4 text-center text-gold">Teknologi Canggih untuk Mata Anda</h3>
+                                        <div class="row g-4">
+                                            <div class="col-md-6">
+                                                <div class="d-flex align-items-start mb-3">
+                                                    <i class="fas ${icons[0]} text-gold fa-2x me-3 mt-1"></i>
+                                                    <div>
+                                                        <h5 class="fw-bold">Perlindungan Maksimal</h5>
+                                                        <p class="text-muted mb-0">Lindungi mata dari radiasi berbahaya dan sinar UV yang dapat merusak penglihatan jangka panjang.</p>
+                                                    </div>
+                                                </div>
+                                                <div class="d-flex align-items-start mb-3">
+                                                    <i class="fas ${icons[1]} text-gold fa-2x me-3 mt-1"></i>
+                                                    <div>
+                                                        <h5 class="fw-bold">Kenyamanan Optimal</h5>
+                                                        <p class="text-muted mb-0">Rasakan kenyamanan maksimal dengan teknologi lensa yang mengurangi kelelahan mata.</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="d-flex align-items-start mb-3">
+                                                    <i class="fas ${icons[2]} text-gold fa-2x me-3 mt-1"></i>
+                                                    <div>
+                                                        <h5 class="fw-bold">Inovasi Modern</h5>
+                                                        <p class="text-muted mb-0">Menggunakan teknologi terkini untuk memberikan pengalaman penglihatan yang luar biasa.</p>
+                                                    </div>
+                                                </div>
+                                                <div class="d-flex align-items-start mb-3">
+                                                    <i class="fas ${icons[3]} text-gold fa-2x me-3 mt-1"></i>
+                                                    <div>
+                                                        <h5 class="fw-bold">Kualitas Premium</h5>
+                                                        <p class="text-muted mb-0">Bahan berkualitas tinggi yang tahan lama dan memberikan hasil optik terbaik.</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mt-5 pt-4 border-top">
+                                            <h4 class="luxury-font fw-bold mb-4 text-center">Spesifikasi Teknis</h4>
+                                            <div class="row text-center">
+                                                <div class="col-6 col-md-3 mb-3">
+                                                    <div class="p-3 bg-white rounded-3 shadow-sm">
+                                                        <i class="fas fa-sun fa-2x text-warning mb-2"></i>
+                                                        <h6 class="fw-bold">UV 100%</h6>
+                                                        <small class="text-muted">Perlindungan UV</small>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6 col-md-3 mb-3">
+                                                    <div class="p-3 bg-white rounded-3 shadow-sm">
+                                                        <i class="fas fa-microchip fa-2x text-primary mb-2"></i>
+                                                        <h6 class="fw-bold">Smart Lens</h6>
+                                                        <small class="text-muted">Teknologi Pintar</small>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6 col-md-3 mb-3">
+                                                    <div class="p-3 bg-white rounded-3 shadow-sm">
+                                                        <i class="fas fa-clock fa-2x text-success mb-2"></i>
+                                                        <h6 class="fw-bold">Durable</h6>
+                                                        <small class="text-muted">Tahan Lama</small>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6 col-md-3 mb-3">
+                                                    <div class="p-3 bg-white rounded-3 shadow-sm">
+                                                        <i class="fas fa-award fa-2x text-danger mb-2"></i>
+                                                        <h6 class="fw-bold">Premium</h6>
+                                                        <small class="text-muted">Kualitas Tinggi</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="text-center">
+                                <button class="btn btn-gold px-5 py-3 text-white fw-bold rounded-0" onclick="renderProducts('all', 'all')">
+                                    <i class="fas fa-arrow-left me-2"></i>Lihat Produk dengan Lensa Ini
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML = html;
+                console.log('HTML set to container');
+            } else {
+                console.error('Lens type not found:', lensType);
+                container.innerHTML = '<div class="col-12 text-center"><h4 class="text-muted">Jenis lensa tidak ditemukan</h4></div>';
+            }
+        }
+
+        // Search Functionality
+        document.getElementById('searchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            if (query) {
+                searchProduct(query);
+                // Close modal
+                const modal = bootstrap.Modal.getInstance(document.getElementById('searchModal'));
+                modal.hide();
+            }
+        });
+
+        function searchProduct(query) {
+            const filtered = products.filter(p => p.name.toLowerCase().includes(query));
+            renderProducts('all', 'all'); // Reset to all first
+            setTimeout(() => {
+                const container = document.getElementById('productContainer');
+                container.innerHTML = '';
+                if (filtered.length > 0) {
+                    filtered.forEach(p => {
+                        container.innerHTML += `
+                            <div class="col-lg-3 col-md-6" data-aos="fade-up">
+                                <div class="product-card">
+                                    <div class="position-relative overflow-hidden mb-3">
+                                        ${p.tag !== 'all' ? `<span class="badge-luxury position-absolute top-0 start-0 z-1">${p.tag}</span>` : ''}
+                                        <img src="${p.img}" class="img-fluid" alt="">
+                                        <div class="product-actions">
+                                            <!-- Add to cart logic -->
+                                        </div>
+                                    </div>
+                                    <h6 class="fw-bold mb-1">${p.name}</h6>
+                                    <p class="text-muted small mb-3">IDR ${p.price}</p>
+                                    <button class="btn btn-dark w-100 rounded-0 btn-sm py-2">LIHAT DETAIL</button>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    // Tambahkan tombol kembali setelah hasil pencarian
+                    container.innerHTML += `
+                        <div class="col-12 text-center mt-4">
+                            <button class="btn btn-outline-dark rounded-0 px-4 py-2" onclick="renderProducts('all', 'all')">
+                                <i class="fa-solid fa-arrow-left me-2"></i>Kembali ke Semua Produk
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    container.innerHTML = '<div class="col-12 text-center"><h4 class="text-muted">Tidak ada produk ditemukan untuk "' + query + '"</h4><button class="btn btn-outline-dark rounded-0 px-4 py-2 mt-3" onclick="renderProducts(\'all\', \'all\')"><i class="fa-solid fa-arrow-left me-2"></i>Kembali ke Semua Produk</button></div>';
+                }
+            }, 300); // Delay for smooth transition
+        }
+
+        // Open Directions in Google Maps
+        function openDirections() {
+            const address = "Ruko Acing, Jalan Kapten Piere Tandean Blok B8 No. 16, Cilegon, Banten 42412";
+            const encodedAddress = encodeURIComponent(address);
+            const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodedAddress}`;
+            window.open(googleMapsUrl, '_blank');
+        }
+
+        // Open WhatsApp Chat with predefined message
+        function openPhone() {
+            const phoneNumber = "6287875998033"; // Nomor tanpa + untuk WhatsApp
+            const message = "Halo kak, apakah optik nya buka?";
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Scroll to Lens Technology Section
+        function scrollToLensSection() {
+            // Scroll to product section
+            document.querySelector('.filter-btns').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            
+            // Show lens technology for anti-radiasi as example
+            setTimeout(() => {
+                filterLens('anti-radiasi');
+            }, 500);
+        }
+
+        // Initialize cart badge on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartBadge();
+            
+            // Set minimum date for booking
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('bookingDate').setAttribute('min', today);
+        });
+
+        // Booking Form Handler
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('bookingName').value;
+            const phone = document.getElementById('bookingPhone').value;
+            const address = document.getElementById('bookingAddress').value;
+            const date = document.getElementById('bookingDate').value;
+            const time = document.getElementById('bookingTime').value;
+            const service = document.getElementById('bookingService').value;
+            const message = document.getElementById('bookingMessage').value;
+            
+            // Format date
+            const formattedDate = new Date(date).toLocaleDateString('id-ID', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            // Simpan ke riwayat booking per user
+            const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+            const userEmail = userData.email;
+            if (!userEmail) {
+                alert('Silakan login terlebih dahulu untuk melakukan booking.');
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            const bookingBaru = {
+                tanggal: formattedDate,
+                layanan: service,
+                waktu: time,
+                status: "Mendatang"
+            };
+
+            // Ambil riwayat lama atau buat array baru jika masih kosong
+            const storageKey = 'riwayatBooking_' + userEmail;
+            let riwayatLama = JSON.parse(localStorage.getItem(storageKey) || '[]');
+            
+            // Tambahkan data baru ke paling atas
+            riwayatLama.unshift(bookingBaru);
+            
+            // Simpan kembali ke localStorage
+            localStorage.setItem(storageKey, JSON.stringify(riwayatLama));
+            
+            // Create WhatsApp message
+            const whatsappMessage = `*BOOKING JANJI TEMU - CISTAL OPTIKAL*
+
+Nama: ${name}
+No. HP: ${phone}
+Alamat: ${address}
+Tanggal: ${formattedDate}
+Waktu: ${time}
+Layanan: ${service}
+${message ? `Pesan: ${message}` : ''}
+
+Mohon konfirmasi jadwal temu saya. Terima kasih!`;
+            
+            // Encode message and open WhatsApp
+            const encodedMessage = encodeURIComponent(whatsappMessage);
+            const whatsappUrl = `https://wa.me/6287875998033?text=${encodedMessage}`;
+            
+            // Close modal and open WhatsApp
+            const modal = bootstrap.Modal.getInstance(document.getElementById('bookingModal'));
+            modal.hide();
+            
+            // Reset form
+            document.getElementById('bookingForm').reset();
+            
+            alert("Booking berhasil disimpan! Anda akan diarahkan ke WhatsApp untuk konfirmasi.");
+            window.open(whatsappUrl, '_blank');
+        });
+    // 1. Fungsi Cek Status Login & Ambil Data Profil
+    function cekStatusLogin() {
+        const status = localStorage.getItem('isLoggedIn');
+        const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+
+        // Jika status login true
+        if (status === 'true') {
+            // Tampilkan data ke Navbar jika elemennya ada
+            const navNama = document.getElementById('nav-nama-user');
+            const navFoto = document.getElementById('nav-foto-user');
+
+            if (navNama) navNama.innerText = userData.nama || "Pengguna";
+            
+            // INI KUNCINYA: Menampilkan foto yang sudah diedit ke navbar
+            if (navFoto && userData.foto) {
+                navFoto.src = userData.foto;
+            }
+            
+            return true;
+        }
+        return false;
+    }
+
+    // 2. Fungsi Update Tampilan Navbar (Login vs Profile Dropdown)
+    function updateNavbar() {
+        const loginLink = document.getElementById('login-link');
+        const profileDropdown = document.getElementById('profile-dropdown');
+        
+        const isLoggedIn = cekStatusLogin(); // Memanggil fungsi cek di atas
+
+        if (isLoggedIn) {
+            if(loginLink) loginLink.classList.add('d-none');
+            if(profileDropdown) profileDropdown.classList.remove('d-none');
+        } else {
+            if(loginLink) loginLink.classList.remove('d-none');
+            if(profileDropdown) profileDropdown.classList.add('d-none');
+        }
+    }
+
+    // 3. Fungsi Logout
+    function prosesLogout() {
+        if (confirm("Apakah Anda yakin ingin keluar?")) {
+            // Hapus status login dan data sesi, tapi biarkan cristalUsers tetap ada
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userData'); 
+            window.location.href = "index.html";
+        }
+    }
+
+    // Jalankan saat halaman dimuat
+    document.addEventListener('DOMContentLoaded', function() {
+        updateNavbar();
+    });
+    </script>
+</body>
+</html>

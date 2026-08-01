@@ -62,4 +62,190 @@
 </script>
 
 </body>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Cristal Optikal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preload" href="index.html" as="document">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark: #0f0f0f;
+            --soft-white: #fcfcfc;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, var(--dark), #333);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+            max-width: 400px;
+            width: 100%;
+        }
+        .login-header {
+            background: var(--gold);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .luxury-font {
+            font-family: 'Playfair Display', serif;
+        }
+        .form-control {
+            border-radius: 0;
+            border: 1px solid #ddd;
+        }
+        .form-control:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.25);
+        }
+        .btn-login {
+            background: var(--gold);
+            border: none;
+            border-radius: 0;
+            padding: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn-login:hover {
+            background: #b8941f;
+        }
+        .back-link {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .back-link:hover {
+            color: #b8941f;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="login-card">
+                    <div class="login-header">
+                        <h2 class="luxury-font mb-0">Cristal.</h2>
+                        <p class="mb-0">Masuk ke Akun Anda</p>
+                    </div>
+                    <div class="card-body p-4">
+                        <form>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" placeholder="Masukkan email Anda" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="password" placeholder="Masukkan password Anda" required>
+                            </div>
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="remember">
+                                <label class="form-check-label" for="remember">Ingat saya</label>
+                            </div>
+                            <button type="submit" class="btn btn-login w-100">Masuk</button>
+                        </form>
+                        <div class="text-center mt-3">
+                            <a href="lupa-password.html" class="text-muted">Lupa password?</a>
+                        </div>
+                        <hr class="my-4">
+                        <div class="text-center">
+                            <p class="mb-0">Belum punya akun? <a href="register.html" class="back-link">Daftar</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    // 1. Mock user database (Tetap ada sebagai cadangan/admin)
+    const mockUsers = [
+        { email: 'admin@cristaloptikal.com', password: 'admin123', nama: 'Administrator', pasien_sejak: 'Jan 2024' }
+        
+    ];
+
+    // 2. Fungsi mengambil semua user dari localStorage + Mock
+    function getAllUsers() {
+        const storedUsers = JSON.parse(localStorage.getItem('cristalUsers') || '[]');
+        return [...mockUsers, ...storedUsers];
+    }
+
+    // 3. Handler Form Login
+    document.querySelector('form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const emailInput = document.getElementById('email').value.trim();
+        const passwordInput = document.getElementById('password').value;
+        
+        // Validasi input kosong
+        if (!emailInput || !passwordInput) {
+            alert('Mohon lengkapi email dan password Anda.');
+            return;
+        }
+        
+        const allUsers = getAllUsers();
+        
+        // 4. Cari user berdasarkan email
+        const userFound = allUsers.find(u => u.email === emailInput);
+        
+        if (!userFound) {
+            alert('Akun tidak ditemukan. Silakan daftar terlebih dahulu.');
+            return;
+        }
+        
+        // 5. Cek Password
+        if (userFound.password !== passwordInput) {
+            alert('Password salah. Silakan coba lagi.');
+            return;
+        }
+        
+        // --- 6. PROSES SINKRONISASI DATA ---
+        
+        // Set status login
+        localStorage.setItem('isLoggedIn', 'true');
+         window.location.href = 'halaman_utama.html';
+        
+        /** * Bagian Terpenting: 
+         * Kita salin data user yang ditemukan ke kunci 'userData'.
+         * Halaman profil akan membaca kunci 'userData' ini.
+         */
+        localStorage.setItem('userData', JSON.stringify({
+            nama: userFound.nama || userFound.fullName, // Mengakomodasi perbedaan nama variabel
+            whatsapp: userFound.whatsapp || userFound.phone,
+            alamat: userFound.alamat || userFound.address,
+            email: userFound.email,
+            tgl_lahir: userFound.tgl_lahir || userFound.birthDate,
+            pasien_sejak: userFound.pasien_sejak || "Baru Saja"
+        }));
+
+        alert('Login berhasil! Selamat datang kembali, ' + (userFound.nama || userFound.fullName));
+        
+        // Redirect ke halaman utama atau profil
+        window.location.href = 'halaman_utama.html'; 
+    });
+    // SAAT LOGIN BERHASIL
+const userFound = allUsers.find(u => u.email === emailInput);
+
+// PENTING: Ambil SEMUA data dari database (termasuk foto hasil edit) 
+// dan simpan ke sesi aktif (userData)
+localStorage.setItem('userData', JSON.stringify(userFound)); 
+localStorage.setItem('isLoggedIn', 'true');
+
+window.location.href = 'halaman_utama.html';
+</script>
+</body>
 </html>
